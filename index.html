@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intermediate Mid-Term Exam (1–5)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 56px;
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .topbar-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .timer-badge {
+    background: #eff6ff;
+    color: var(--primary-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.25s ease;
+  }
+
+  /* Container & Mode Switch */
+  .container {
+    max-width: 820px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    min-height: 50px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    padding: 8px 12px;
+  }
+
+  .tab-btn.active {
+    border-color: var(--primary);
+    background: #eff6ff;
+    color: var(--primary-dark);
+  }
+
+  .section-panel {
+    display: none;
+  }
+
+  .section-panel.active {
+    display: block;
+  }
+
+  /* Worksheet Cards (Grammar) */
+  .exercise-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+
+  .exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .exercise-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .mark-badge {
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .q-item {
+    padding: 14px 10px;
+    border-radius: 8px;
+    border-bottom: 1px dashed #e2e8f0;
+    transition: background 0.2s ease;
+  }
+
+  .q-item:last-child {
+    border-bottom: none;
+    padding-bottom: 10px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+
+  /* Touch-friendly Choice Buttons */
+  .choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .choice-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .choice-btn.selected {
+    border-color: var(--primary);
+    background: #dbeafe;
+    color: var(--primary-dark);
+  }
+
+  .choice-btn:disabled,
+  .blank-input:disabled,
+  .vocab-opt-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.96;
+  }
+
+  /* Inline Text Inputs */
+  .blank-input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    width: 195px;
+    max-width: 100%;
+    margin: 4px 2px;
+    vertical-align: middle;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .blank-input.wide {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .blank-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Feedback States & Animations */
+  @keyframes pulseGreen {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.015); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shakeRed {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .is-correct {
+    border-color: var(--green) !important;
+    background: var(--green-bg) !important;
+    color: #14532d !important;
+    animation: pulseGreen 0.35s ease;
+  }
+
+  .is-wrong {
+    border-color: var(--red) !important;
+    background: var(--red-bg) !important;
+    color: #7f1d1d !important;
+    animation: shakeRed 0.35s ease;
+  }
+
+  .row-correct {
+    background: rgba(220, 252, 231, 0.45);
+  }
+
+  .row-wrong {
+    background: rgba(254, 226, 226, 0.45);
+  }
+
+  .answer-hint {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .answer-hint.visible {
+    display: block;
+  }
+
+  /* Vocabulary Interactive Card Flow */
+  .vocab-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .vocab-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: #eff6ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  .vocab-prompt {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .vocab-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .vocab-opt-btn {
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+
+  .vocab-opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .vocab-opt-btn.selected {
+    border-color: var(--primary);
+    background: #dbeafe;
+    color: var(--primary-dark);
+  }
+
+  .vocab-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+    justify-content: center;
+  }
+
+  .v-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .v-dot.answered {
+    background: #dbeafe;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  .v-dot.current {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 1px;
+  }
+
+  .v-dot.dot-correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: #14532d;
+  }
+
+  .v-dot.dot-wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: #7f1d1d;
+  }
+
+  .vocab-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  /* Primary Action Buttons */
+  .btn {
+    min-height: 52px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--primary-dark);
+    border: 2px solid var(--primary);
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .submit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .submit-bar .btn {
+    flex: 1 1 200px;
+  }
+
+  /* Final Score Summary Modal/Panel */
+  .summary-card {
+    display: none;
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+  }
+
+  .summary-card.visible {
+    display: block;
+    animation: pulseGreen 0.35s ease;
+  }
+
+  .summary-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-box .label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .stat-box .val {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 4px;
+  }
+
+  /* Vocabulary Mistakes Review List */
+  .vocab-review-wrap {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .vocab-review-wrap h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .review-item {
+    background: var(--red-bg);
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+  }
+
+  .review-item .r-prompt {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .review-item .r-wrong {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .review-item .r-correct {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .review-all-good {
+    background: var(--green-bg);
+    border: 1px solid #bbf7d0;
+    color: #14532d;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  @media (min-width: 600px) {
+    .vocab-options {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Intermediate Mid-Term Exam (1–5)</div>
+    <div class="stats-pill">
+      <span id="stepCounter">Progress: 0 / 65</span>
+      <span class="timer-badge" id="timerDisplay">00:00</span>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="mode-tabs">
+    <button type="button" class="tab-btn active" id="tabGrammar">Grammar Worksheet (40 pts)</button>
+    <button type="button" class="tab-btn" id="tabVocab">Vocabulary Cards (25 pts)</button>
+  </div>
+
+  <!-- GRAMMAR WORKSHEET SECTION -->
+  <section id="grammarSection" class="section-panel active"></section>
+
+  <!-- VOCABULARY CARD FLOW SECTION -->
+  <section id="vocabSection" class="section-panel">
+    <div class="vocab-card" id="vocabCardContainer"></div>
+  </section>
+
+  <!-- ACTION & SUMMARY CONTROLS -->
+  <div class="submit-bar">
+    <button type="button" class="btn btn-primary" id="gradeAllBtn">Complete the test</button>
+    <button type="button" class="btn btn-secondary" id="resetAllBtn">Reset Exam</button>
+  </div>
+
+  <div class="summary-card" id="summaryCard">
+    <div class="summary-top">
+      <h2>Final Exam Score Summary</h2>
+      <button type="button" class="btn btn-outline" id="copyReportBtn">Copy Score Report</button>
+    </div>
+    <div class="summary-grid" id="summaryGrid"></div>
+    <p id="summaryTime" style="font-weight: 600; color: var(--muted);"></p>
+    <div class="vocab-review-wrap" id="vocabReviewWrap"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  let isTransitionLocked = false;
+  function withLock(fn, delayMs = 200) {
+    if (isTransitionLocked) return;
+    isTransitionLocked = true;
+    try {
+      fn();
+    } finally {
+      setTimeout(() => {
+        isTransitionLocked = false;
+      }, delayMs);
+    }
+  }
+
+  // Input normalization: trim, lowercase, uniform apostrophes, expand contractions
+  function normalizeText(str) {
+    if (typeof str !== "string") return "";
+    let s = str
+      .trim()
+      .toLowerCase()
+      .replace(/[\u2018\u2019\u201B\u2032`´]/g, "'")
+      .replace(/[.?!]+$/g, "")
+      .replace(/\s+/g, " ");
+
+    const contractions = [
+      [/\bdidn't\b/g, "did not"],
+      [/\bhadn't\b/g, "had not"],
+      [/\bwasn't\b/g, "was not"],
+      [/\bweren't\b/g, "were not"],
+      [/\bwon't\b/g, "will not"],
+      [/\bwouldn't\b/g, "would not"],
+      [/\bcouldn't\b/g, "could not"],
+      [/\bcan't\b/g, "cannot"],
+      [/\bcannot\b/g, "can not"],
+      [/\bhaven't\b/g, "have not"],
+      [/\bhasn't\b/g, "has not"],
+      [/\bi'm\b/g, "i am"],
+      [/\bi'll\b/g, "i will"],
+      [/\bwe'll\b/g, "we will"],
+      [/\bthey'll\b/g, "they will"],
+      [/\bhe'll\b/g, "he will"],
+      [/\bshe'll\b/g, "she will"],
+      [/\bi'd\b/g, "i would"],
+      [/\bwe'd\b/g, "we would"],
+      [/\bthey'd\b/g, "they would"],
+      [/\bhe'd\b/g, "he would"],
+      [/\bshe'd\b/g, "she would"],
+      [/\bwe've\b/g, "we have"],
+      [/\bthey've\b/g, "they have"],
+      [/\bi've\b/g, "i have"]
+    ];
+
+    for (const [pattern, replacement] of contractions) {
+      s = s.replace(pattern, replacement);
+    }
+    return s.trim();
+  }
+
+  // Grammar Dataset (40 points total)
+  const grammarExercises = [
+    {
+      id: "g1",
+      title: "1. Choose the correct option (A, B, or C).",
+      marks: 5,
+      type: "mcq",
+      items: [
+        {
+          prompt: "1) We _________ in the garden when it suddenly _________ snowing.",
+          options: ["A) stood / was starting", "B) were standing / started", "C) stood / started"],
+          answer: 1
+        },
+        {
+          prompt: "2) I _________ through the park when I _________ a loud crash.",
+          options: ["A) walked / was hearing", "B) was walking / heard", "C) was walked / was heard"],
+          answer: 1
+        },
+        {
+          prompt: "3) He _________ to the airport when the storm _________.",
+          options: ["A) was driving / began", "B) drove / was beginning", "C) was driving / was begun"],
+          answer: 0
+        },
+        {
+          prompt: "4) She _________ the violin when her brother _________ her.",
+          options: ["A) played / phoned", "B) was playing / phoned", "C) was played / was phoning"],
+          answer: 1
+        },
+        {
+          prompt: "5) They _________ breakfast while the children _________ cartoons.",
+          options: ["A) ate / watched", "B) were eating / were watching", "C) were eating / watched"],
+          answer: 1
+        }
+      ]
+    },
+    {
+      id: "g2",
+      title: "2. Complete the sentences using Past Perfect and Past Simple.",
+      marks: 5,
+      type: "dual_blank",
+      items: [
+        {
+          parts: ["1) After he ", " (finish) dinner, he ", " (feel) sleepy."],
+          answers: [["had finished", "finished"], ["felt"]]
+        },
+        {
+          parts: ["2) By the time we ", " (arrive) at the cinema, the movie ", " (start)."],
+          answers: [["arrived"], ["had started"]]
+        },
+        {
+          parts: ["3) I ", " (not follow) the lecture because I ", " (not read) the chapter."],
+          answers: [["did not follow", "didn't follow"], ["had not read", "hadn't read"]]
+        },
+        {
+          parts: ["4) She ", " (pack) all her bags before she ", " (leave) the hotel."],
+          answers: [["had packed", "packed"], ["left"]]
+        },
+        {
+          parts: ["5) They ", " (never meet) before they ", " (join) the same company."],
+          answers: [["had never met"], ["joined"]]
+        }
+      ]
+    },
+    {
+      id: "g3",
+      title: '3. Make the sentences with the correct form of "used to".',
+      marks: 5,
+      type: "sentence_blank",
+      items: [
+        {
+          prompt: "1) He / drink / tea / every morning (+)",
+          answers: ["he used to drink tea every morning"]
+        },
+        {
+          prompt: "2) you / play / tennis / after work (?)",
+          answers: ["did you use to play tennis after work"]
+        },
+        {
+          prompt: "3) We / live / in the suburbs (-)",
+          answers: ["we did not use to live in the suburbs", "we didn't use to live in the suburbs"]
+        },
+        {
+          prompt: "4) They / go / Hyde Park / to (+)",
+          answers: ["they used to go to hyde park"]
+        },
+        {
+          prompt: "5) I / not / eat / sweet food (-)",
+          answers: ["i did not use to eat sweet food", "i didn't use to eat sweet food"]
+        }
+      ]
+    },
+    {
+      id: "g4",
+      title: "4. Complete with correct form: Present Perfect or Present Perfect Continuous.",
+      marks: 5,
+      type: "inline_choice",
+      items: [
+        {
+          prompt: "1) We _________ on this report since Tuesday.",
+          options: ["have worked", "have been working"],
+          answer: 1
+        },
+        {
+          prompt: "2) Maya _________ eight countries so far.",
+          options: ["has visited", "has been visiting"],
+          answer: 0
+        },
+        {
+          prompt: "3) He _________ Thai cuisine.",
+          options: ["has never tried", "has never been trying"],
+          answer: 0
+        },
+        {
+          prompt: "4) She _________ all the assignments already.",
+          options: ["has completed", "has been completing"],
+          answer: 0
+        },
+        {
+          prompt: "5) They _________ for the train for half an hour.",
+          options: ["have waited", "have been waiting"],
+          answer: 1
+        }
+      ]
+    },
+    {
+      id: "g5",
+      title: "5. Fill in the blanks with the correct option: Future Continuous or Future Perfect.",
+      marks: 5,
+      type: "single_blank",
+      items: [
+        {
+          parts: ["1) By next month, we ", " (finish) this renovation."],
+          answers: [["will have finished", "'ll have finished"]]
+        },
+        {
+          parts: ["2) At this time tomorrow, I ", " (fly) to Bukhara."],
+          answers: [["will be flying", "'ll be flying"]]
+        },
+        {
+          parts: ["3) At midnight, he ", " (drive) back home."],
+          answers: [["will be driving", "'ll be driving"]]
+        },
+        {
+          parts: ["4) By 2035, they ", " (construct) a new bridge."],
+          answers: [["will have constructed", "'ll have constructed"]]
+        },
+        {
+          parts: ["5) At 8 p.m., she ", " (prepare) for her presentation."],
+          answers: [["will be preparing", "'ll be preparing"]]
+        }
+      ]
+    },
+    {
+      id: "g6",
+      title: "6. Complete the sentences about imaginary situations (Second conditionals, I wish / If only).",
+      marks: 5,
+      type: "mixed_blank",
+      items: [
+        {
+          parts: ["1) If they ", " (live) nearer, we ", " (see) them more frequently."],
+          answers: [["lived"], ["would see", "'d see"]]
+        },
+        {
+          parts: ["2) If only we ", " (can) control the traffic whenever we want."],
+          answers: [["could"]]
+        },
+        {
+          parts: ["3) If I ", " (be) wealthy, I ", " (explore) the globe."],
+          answers: [["were", "was"], ["would explore", "'d explore"]]
+        },
+        {
+          parts: ["4) I wish I ", " (not be) so exhausted these days."],
+          answers: [["were not", "weren't", "was not", "wasn't"]]
+        },
+        {
+          parts: ["5) If he ", " (have) more spare time, he ", " (study) Italian."],
+          answers: [["had"], ["would study", "'d study"]]
+        }
+      ]
+    },
+    {
+      id: "g7",
+      title: "7. Choose the correct quantifier.",
+      marks: 5,
+      type: "inline_choice",
+      items: [
+        {
+          prompt: "1) We didn't have _________ energy to finish the hike.",
+          options: ["much", "many"],
+          answer: 0
+        },
+        {
+          prompt: "2) Are there _________ apples left in the basket?",
+          options: ["any", "some"],
+          answer: 0
+        },
+        {
+          prompt: "3) There were _________ attendees at the seminar — almost nobody showed up.",
+          options: ["many", "few"],
+          answer: 1
+        },
+        {
+          prompt: "4) I need _________ assistance with this task, because I understand it well.",
+          options: ["much", "little"],
+          answer: 1
+        },
+        {
+          prompt: "5) She has _________ acquaintances because she is very sociable.",
+          options: ["a few", "many"],
+          answer: 1
+        }
+      ]
+    },
+    {
+      id: "g8",
+      title: "8. Choose the correct modals in the past to complete the sentences.",
+      marks: 5,
+      type: "inline_choice",
+      items: [
+        {
+          prompt: "1) They _________ lost; the directions were unclear.",
+          options: ["can't have got", "might have got"],
+          answer: 1
+        },
+        {
+          prompt: "2) I _________ my tablet; now the screen won't light up.",
+          options: ["should have dropped", "must have dropped"],
+          answer: 1
+        },
+        {
+          prompt: "3) She _________ the appointment — she never showed up.",
+          options: ["must have forgotten", "can't have forgotten"],
+          answer: 0
+        },
+        {
+          prompt: "4) You _________ him last night — he was out of the country.",
+          options: ["must have seen", "can't have seen"],
+          answer: 1
+        },
+        {
+          prompt: "5) He _________ more; the audition was quite tough.",
+          options: ["should have practiced", "might have practiced"],
+          answer: 0
+        }
+      ]
+    }
+  ];
+
+  // Vocabulary Interactive Card Dataset (25 points total)
+  const vocabCards = [
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "1) The studio felt _________ because it was far too tiny for three roommates.", options: ["cosy", "cramped"], answer: 1 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "2) After months of constant disagreements, they finally _________.", options: ["split up", "settle down"], answer: 0 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "3) She wears a silver watch on her _________.", options: ["waist", "wrist"], answer: 1 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "4) Instead of congratulating her rivals, she remained _________ after the loss.", options: ["grateful", "bitter"], answer: 1 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "5) They sat outside on the _________ to enjoy their coffee.", options: ["path", "patio"], answer: 1 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "6) This valley is famous for growing _________ on a massive scale.", options: ["curry", "wheat"], answer: 1 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "7) She felt _________ when she saw how wealthy her old neighbour had become.", options: ["envious", "cross"], answer: 0 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "8) He practices _________ by leaping over fences and scaling walls.", options: ["parkour", "surfing"], answer: 0 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "9) We store old suitcases and boxes in the _________.", options: ["attic", "hall"], answer: 0 },
+    { section: "Vocabulary 1 of 4 — Choose ONE correct word", prompt: "10) He bruised his _________ during the game and struggled to walk.", options: ["scalp", "shin"], answer: 1 },
+
+    { section: "Vocabulary 2 of 4 — Select the correct compound noun", prompt: "1) They live on the 15th floor of a _________ near the downtown area.", options: ["tower block", "safety net", "football pitch", "dining room", "main road"], answer: 0 },
+    { section: "Vocabulary 2 of 4 — Select the correct compound noun", prompt: "2) The kids were practicing on the _________ behind the academy.", options: ["tower block", "safety net", "football pitch", "dining room", "main road"], answer: 2 },
+    { section: "Vocabulary 2 of 4 — Select the correct compound noun", prompt: "3) Grants act as a _________ for learners from disadvantaged backgrounds.", options: ["tower block", "safety net", "football pitch", "dining room", "main road"], answer: 1 },
+    { section: "Vocabulary 2 of 4 — Select the correct compound noun", prompt: "4) Our cottage is just off the _________, so it can be rather loud.", options: ["tower block", "safety net", "football pitch", "dining room", "main road"], answer: 4 },
+    { section: "Vocabulary 2 of 4 — Select the correct compound noun", prompt: "5) We always gather together in the _________ for supper.", options: ["tower block", "safety net", "football pitch", "dining room", "main road"], answer: 3 },
+
+    { section: "Vocabulary 3 of 4 — Choose the correct word from the box", prompt: "1) Please lower the _________; the sunlight is shining straight onto the screen.", options: ["lawn", "inherit", "pride", "blinds", "stew"], answer: 3 },
+    { section: "Vocabulary 3 of 4 — Choose the correct word from the box", prompt: "2) My grandfather simmered a hearty _________ with beef and potatoes for lunch.", options: ["lawn", "inherit", "pride", "blinds", "stew"], answer: 4 },
+    { section: "Vocabulary 3 of 4 — Choose the correct word from the box", prompt: "3) She expects to _________ her uncle's cottage when she grows up.", options: ["lawn", "inherit", "pride", "blinds", "stew"], answer: 1 },
+    { section: "Vocabulary 3 of 4 — Choose the correct word from the box", prompt: "4) He takes immense _________ in his craft and always strives for perfection.", options: ["lawn", "inherit", "pride", "blinds", "stew"], answer: 2 },
+    { section: "Vocabulary 3 of 4 — Choose the correct word from the box", prompt: "5) The puppies are running around on the _________ in front of the porch.", options: ["lawn", "inherit", "pride", "blinds", "stew"], answer: 0 },
+
+    { section: "Vocabulary 4 of 4 — Choose the correct phrasal verb", prompt: "1) We always _________ each other, even when our opinions differ.", options: ["look up to", "get along with", "come up with", "sign up for", "make up for"], answer: 1 },
+    { section: "Vocabulary 4 of 4 — Choose the correct phrasal verb", prompt: "2) Leo decided to _________ the cooking workshop next week.", options: ["look up to", "get along with", "come up with", "sign up for", "make up for"], answer: 3 },
+    { section: "Vocabulary 4 of 4 — Choose the correct phrasal verb", prompt: "3) The manager asked us to _________ a fresh strategy for the campaign.", options: ["look up to", "get along with", "come up with", "sign up for", "make up for"], answer: 2 },
+    { section: "Vocabulary 4 of 4 — Choose the correct phrasal verb", prompt: "4) I truly _________ my older brother; he is my greatest role model.", options: ["look up to", "get along with", "come up with", "sign up for", "make up for"], answer: 0 },
+    { section: "Vocabulary 4 of 4 — Choose the correct phrasal verb", prompt: "5) He arrived late to practice, so he tried to _________ it by staying extra hours.", options: ["look up to", "get along with", "come up with", "sign up for", "make up for"], answer: 4 }
+  ];
+
+  // Application State
+  let grammarResponses = {};
+  let vocabResponses = new Array(vocabCards.length).fill(null);
+  let currentVocabIdx = 0;
+  let elapsedSeconds = 0;
+  let timerInterval = null;
+  let isGraded = false;
+  let lastReportText = "";
+
+  // Timer Logic
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+      const secs = String(elapsedSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  // Progress Bar & Step Counter
+  function updateProgress() {
+    let answeredCount = 0;
+
+    grammarExercises.forEach((ex) => {
+      ex.items.forEach((_, idx) => {
+        const key = `${ex.id}_${idx}`;
+        const val = grammarResponses[key];
+        if (ex.type === "mcq" || ex.type === "inline_choice") {
+          if (typeof val === "number") answeredCount++;
+        } else if (Array.isArray(val)) {
+          if (val.some((v) => typeof v === "string" && v.trim().length > 0)) answeredCount++;
+        }
+      });
+    });
+
+    vocabResponses.forEach((val) => {
+      if (typeof val === "number") answeredCount++;
+    });
+
+    const totalQuestions = 65;
+    const pct = Math.round((answeredCount / totalQuestions) * 100);
+    document.getElementById("stepCounter").textContent = `Progress: ${answeredCount} / ${totalQuestions}`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
+  }
+
+  // Render Grammar Worksheet
+  function renderGrammarWorksheet() {
+    const container = document.getElementById("grammarSection");
+    container.innerHTML = "";
+
+    grammarExercises.forEach((ex) => {
+      const card = document.createElement("article");
+      card.className = "exercise-card";
+
+      const header = document.createElement("div");
+      header.className = "exercise-header";
+
+      const title = document.createElement("h3");
+      title.className = "exercise-title";
+      title.textContent = ex.title;
+
+      const mark = document.createElement("span");
+      mark.className = "mark-badge";
+      mark.id = `mark_${ex.id}`;
+      mark.textContent = `Mark: ___ / ${ex.marks}`;
+
+      header.appendChild(title);
+      header.appendChild(mark);
+      card.appendChild(header);
+
+      ex.items.forEach((item, idx) => {
+        const key = `${ex.id}_${idx}`;
+        const qRow = document.createElement("div");
+        qRow.className = "q-item";
+        qRow.id = `row_${key}`;
+
+        if (ex.type === "mcq" || ex.type === "inline_choice") {
+          const p = document.createElement("div");
+          p.className = "q-text";
+          p.textContent = item.prompt;
+          qRow.appendChild(p);
+
+          const group = document.createElement("div");
+          group.className = "choice-group";
+
+          item.options.forEach((optText, optIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn";
+            btn.textContent = optText;
+            btn.dataset.key = key;
+            btn.dataset.optIdx = String(optIdx);
+
+            btn.addEventListener("click", () => {
+              withLock(() => {
+                if (isGraded) return;
+                grammarResponses[key] = optIdx;
+                group.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+                btn.classList.add("selected");
+                updateProgress();
+              }, 100);
+            });
+
+            group.appendChild(btn);
+          });
+
+          qRow.appendChild(group);
+        } else if (ex.type === "sentence_blank") {
+          const p = document.createElement("div");
+          p.className = "q-text";
+          p.textContent = item.prompt;
+          qRow.appendChild(p);
+
+          const input = createTextInput(key, 0, true);
+          qRow.appendChild(input);
+        } else {
+          const p = document.createElement("div");
+          p.className = "q-text";
+
+          item.parts.forEach((partText, partIdx) => {
+            p.appendChild(document.createTextNode(partText));
+            if (partIdx < item.answers.length) {
+              const input = createTextInput(key, partIdx, false);
+              p.appendChild(input);
+            }
+          });
+
+          qRow.appendChild(p);
+        }
+
+        const hint = document.createElement("div");
+        hint.className = "answer-hint";
+        hint.id = `hint_${key}`;
+        qRow.appendChild(hint);
+
+        card.appendChild(qRow);
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  function createTextInput(key, blankIdx, isWide) {
+    if (!Array.isArray(grammarResponses[key])) {
+      grammarResponses[key] = [];
+    }
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = isWide ? "blank-input wide" : "blank-input";
+    input.autocomplete = "off";
+    input.autocorrect = "off";
+    input.autocapitalize = "off";
+    input.spellcheck = false;
+    input.placeholder = "Type answer...";
+    input.dataset.key = key;
+    input.dataset.blankIdx = String(blankIdx);
+
+    input.addEventListener("input", () => {
+      if (isGraded) return;
+      grammarResponses[key][blankIdx] = input.value;
+      updateProgress();
+    });
+
+    return input;
+  }
+
+  // Render Vocabulary Interactive Card
+  function renderVocabCard() {
+    const container = document.getElementById("vocabCardContainer");
+    const cardData = vocabCards[currentVocabIdx];
+    const selectedIdx = vocabResponses[currentVocabIdx];
+
+    container.innerHTML = "";
+
+    const meta = document.createElement("div");
+    meta.className = "vocab-meta";
+    meta.innerHTML = `<span>${cardData.section}</span><span>Card ${currentVocabIdx + 1} of ${vocabCards.length}</span>`;
+    container.appendChild(meta);
+
+    const prompt = document.createElement("div");
+    prompt.className = "vocab-prompt";
+    prompt.textContent = cardData.prompt;
+    container.appendChild(prompt);
+
+    const optionsGrid = document.createElement("div");
+    optionsGrid.className = "vocab-options";
+
+    cardData.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vocab-opt-btn";
+      btn.textContent = optText;
+
+      if (isGraded) {
+        btn.disabled = true;
+        if (idx === cardData.answer) {
+          btn.classList.add("is-correct");
+        } else if (idx === selectedIdx && selectedIdx !== cardData.answer) {
+          btn.classList.add("is-wrong");
+        }
+      } else if (selectedIdx === idx) {
+        btn.classList.add("selected");
+      }
+
+      btn.addEventListener("click", () => {
+        withLock(() => {
+          if (isGraded) return;
+          vocabResponses[currentVocabIdx] = idx;
+          updateProgress();
+          renderVocabCard();
+        }, 120);
+      });
+
+      optionsGrid.appendChild(btn);
+    });
+
+    container.appendChild(optionsGrid);
+
+    if (isGraded) {
+      const hint = document.createElement("div");
+      hint.className = "answer-hint visible";
+      if (selectedIdx === cardData.answer) {
+        hint.textContent = "✓ Correct!";
+      } else {
+        hint.style.color = "var(--red)";
+        const yourChoice = selectedIdx === null ? "No answer selected" : cardData.options[selectedIdx];
+        hint.textContent = `✗ Incorrect (${yourChoice}). Correct answer: ${cardData.options[cardData.answer]}`;
+      }
+      container.appendChild(hint);
+    }
+
+    const nav = document.createElement("div");
+    nav.className = "vocab-nav";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "btn btn-secondary";
+    prevBtn.textContent = "← Previous";
+    prevBtn.disabled = currentVocabIdx === 0;
+    prevBtn.addEventListener("click", () => {
+      if (currentVocabIdx > 0) {
+        currentVocabIdx--;
+        renderVocabCard();
+      }
+    });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "btn btn-primary";
+    nextBtn.textContent = currentVocabIdx === vocabCards.length - 1 ? "Last Card" : "Next →";
+    nextBtn.disabled = currentVocabIdx === vocabCards.length - 1;
+    nextBtn.addEventListener("click", () => {
+      if (currentVocabIdx < vocabCards.length - 1) {
+        currentVocabIdx++;
+        renderVocabCard();
+      }
+    });
+
+    nav.appendChild(prevBtn);
+    nav.appendChild(nextBtn);
+    container.appendChild(nav);
+
+    const dotsWrap = document.createElement("div");
+    dotsWrap.className = "vocab-dots";
+    vocabCards.forEach((c, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "v-dot";
+      dot.textContent = String(idx + 1);
+
+      if (idx === currentVocabIdx) dot.classList.add("current");
+
+      if (isGraded) {
+        if (vocabResponses[idx] === c.answer) {
+          dot.classList.add("dot-correct");
+        } else {
+          dot.classList.add("dot-wrong");
+        }
+      } else if (vocabResponses[idx] !== null) {
+        dot.classList.add("answered");
+      }
+
+      dot.addEventListener("click", () => {
+        currentVocabIdx = idx;
+        renderVocabCard();
+      });
+
+      dotsWrap.appendChild(dot);
+    });
+    container.appendChild(dotsWrap);
+  }
+
+  // Grading Function
+  function gradeExam() {
+    if (isGraded) return;
+    isGraded = true;
+    stopTimer();
+
+    let totalGrammarScore = 0;
+
+    grammarExercises.forEach((ex) => {
+      let sectionScore = 0;
+
+      ex.items.forEach((item, idx) => {
+        const key = `${ex.id}_${idx}`;
+        const row = document.getElementById(`row_${key}`);
+        const hint = document.getElementById(`hint_${key}`);
+
+        if (ex.type === "mcq" || ex.type === "inline_choice") {
+          const userAns = grammarResponses[key];
+          const buttons = row.querySelectorAll(".choice-btn");
+
+          buttons.forEach((btn, optIdx) => {
+            btn.disabled = true;
+            if (optIdx === item.answer) {
+              btn.classList.add("is-correct");
+            } else if (optIdx === userAns && userAns !== item.answer) {
+              btn.classList.add("is-wrong");
+            }
+          });
+
+          if (userAns === item.answer) {
+            sectionScore++;
+            row.classList.add("row-correct");
+          } else {
+            row.classList.add("row-wrong");
+            const prefix = typeof userAns === "number" ? "" : "(No answer selected) ";
+            hint.textContent = `${prefix}Correct answer: ${item.options[item.answer]}`;
+            hint.classList.add("visible");
+          }
+        } else if (ex.type === "sentence_blank") {
+          const input = row.querySelector("input");
+          input.disabled = true;
+          const rawVal = input.value.trim();
+          const userVal = normalizeText(rawVal);
+          const accepted = item.answers.map(normalizeText);
+          const isCorrect = rawVal.length > 0 && accepted.includes(userVal);
+
+          if (isCorrect) {
+            sectionScore++;
+            input.classList.add("is-correct");
+            row.classList.add("row-correct");
+          } else {
+            input.classList.add("is-wrong");
+            row.classList.add("row-wrong");
+            const prefix = rawVal.length === 0 ? "(No answer entered) " : "";
+            hint.textContent = `${prefix}Correct answer: ${item.answers[0]}`;
+            hint.classList.add("visible");
+          }
+        } else {
+          const inputs = row.querySelectorAll("input");
+          let allBlanksCorrect = true;
+          let anyBlankEmpty = false;
+          const expectedDisplay = [];
+
+          inputs.forEach((input, bIdx) => {
+            input.disabled = true;
+            const rawVal = input.value.trim();
+            if (rawVal.length === 0) anyBlankEmpty = true;
+            const userVal = normalizeText(rawVal);
+            const accepted = item.answers[bIdx].map(normalizeText);
+            expectedDisplay.push(item.answers[bIdx][0]);
+
+            if (rawVal.length > 0 && accepted.includes(userVal)) {
+              input.classList.add("is-correct");
+            } else {
+              input.classList.add("is-wrong");
+              allBlanksCorrect = false;
+            }
+          });
+
+          if (allBlanksCorrect) {
+            sectionScore++;
+            row.classList.add("row-correct");
+          } else {
+            row.classList.add("row-wrong");
+            const prefix = anyBlankEmpty ? "(Incomplete) " : "";
+            hint.textContent = `${prefix}Correct answer: ${expectedDisplay.join(" / ")}`;
+            hint.classList.add("visible");
+          }
+        }
+      });
+
+      totalGrammarScore += sectionScore;
+      const markBadge = document.getElementById(`mark_${ex.id}`);
+      markBadge.textContent = `Mark: ${sectionScore} / ${ex.marks}`;
+      markBadge.style.background = sectionScore === ex.marks ? "var(--green-bg)" : "#fef3c7";
+      markBadge.style.color = sectionScore === ex.marks ? "var(--green)" : "#92400e";
+    });
+
+    // Grade Vocabulary Cards & collect mistakes
+    let totalVocabScore = 0;
+    const vocabMistakes = [];
+    vocabCards.forEach((card, idx) => {
+      if (vocabResponses[idx] === card.answer) {
+        totalVocabScore++;
+      } else {
+        vocabMistakes.push({
+          num: idx + 1,
+          prompt: card.prompt,
+          userAnswer: vocabResponses[idx] === null ? "No answer selected" : card.options[vocabResponses[idx]],
+          correctAnswer: card.options[card.answer]
+        });
+      }
+    });
+    renderVocabCard();
+
+    // Update Tab Labels with Scores
+    document.getElementById("tabGrammar").textContent = `Grammar Worksheet (${totalGrammarScore}/40)`;
+    document.getElementById("tabVocab").textContent = `Vocabulary Cards (${totalVocabScore}/25)`;
+
+    // Update Summary Card
+    const grandTotal = totalGrammarScore + totalVocabScore;
+    const pct = Math.round((grandTotal / 65) * 100);
+    const summaryGrid = document.getElementById("summaryGrid");
+    summaryGrid.innerHTML = `
+      <div class="stat-box">
+        <div class="label">Grammar Score</div>
+        <div class="val">${totalGrammarScore} / 40</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Vocabulary Score</div>
+        <div class="val">${totalVocabScore} / 25</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Total Score</div>
+        <div class="val">${grandTotal} / 65 (${pct}%)</div>
+      </div>
+    `;
+
+    const timeText = document.getElementById("timerDisplay").textContent;
+    document.getElementById("summaryTime").textContent = `Time completed: ${timeText}`;
+
+    const reviewWrap = document.getElementById("vocabReviewWrap");
+    if (vocabMistakes.length === 0) {
+      reviewWrap.innerHTML = `
+        <h3>Vocabulary Review</h3>
+        <div class="review-all-good">✓ Perfect score! No mistakes in the Vocabulary section.</div>
+      `;
+    } else {
+      let html = `<h3>Vocabulary Mistakes (${vocabMistakes.length})</h3>`;
+      vocabMistakes.forEach((m) => {
+        html += `
+          <div class="review-item">
+            <div class="r-prompt">Card ${m.num}: ${m.prompt}</div>
+            <div>Your answer: <span class="r-wrong">${m.userAnswer}</span> &nbsp;|&nbsp; Correct: <span class="r-correct">${m.correctAnswer}</span></div>
+          </div>
+        `;
+      });
+      reviewWrap.innerHTML = html;
+    }
+
+    lastReportText = [
+      "Intermediate Mid-Term Exam (1–5) — Score Report",
+      `Grammar: ${totalGrammarScore} / 40`,
+      `Vocabulary: ${totalVocabScore} / 25`,
+      `Total: ${grandTotal} / 65 (${pct}%)`,
+      `Time: ${timeText}`,
+      vocabMistakes.length > 0
+        ? "Vocabulary Mistakes:\n" + vocabMistakes.map((m) => `- Card ${m.num}: got "${m.userAnswer}" | expected "${m.correctAnswer}"`).join("\n")
+        : "Vocabulary Mistakes: None"
+    ].join("\n");
+
+    document.getElementById("summaryCard").classList.add("visible");
+
+    const gradeBtn = document.getElementById("gradeAllBtn");
+    gradeBtn.disabled = true;
+    gradeBtn.textContent = "Test Completed";
+
+    document.getElementById("summaryCard").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // Copy Score Report
+  document.getElementById("copyReportBtn").addEventListener("click", () => {
+    if (!lastReportText) return;
+    const btn = document.getElementById("copyReportBtn");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastReportText).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Score Report"; }, 1800);
+      }).catch(() => {});
+    }
+  });
+
+  // Reset Function
+  function resetExam() {
+    isGraded = false;
+    grammarResponses = {};
+    vocabResponses = new Array(vocabCards.length).fill(null);
+    currentVocabIdx = 0;
+    elapsedSeconds = 0;
+    lastReportText = "";
+    document.getElementById("timerDisplay").textContent = "00:00";
+    document.getElementById("summaryCard").classList.remove("visible");
+    document.getElementById("vocabReviewWrap").innerHTML = "";
+    document.getElementById("tabGrammar").textContent = "Grammar Worksheet (40 pts)";
+    document.getElementById("tabVocab").textContent = "Vocabulary Cards (25 pts)";
+
+    const gradeBtn = document.getElementById("gradeAllBtn");
+    gradeBtn.disabled = false;
+    gradeBtn.textContent = "Complete the test";
+
+    renderGrammarWorksheet();
+    renderVocabCard();
+    updateProgress();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Tab Switching
+  const tabGrammar = document.getElementById("tabGrammar");
+  const tabVocab = document.getElementById("tabVocab");
+  const grammarSection = document.getElementById("grammarSection");
+  const vocabSection = document.getElementById("vocabSection");
+
+  tabGrammar.addEventListener("click", () => {
+    tabGrammar.classList.add("active");
+    tabVocab.classList.remove("active");
+    grammarSection.classList.add("active");
+    vocabSection.classList.remove("active");
+  });
+
+  tabVocab.addEventListener("click", () => {
+    tabVocab.classList.add("active");
+    tabGrammar.classList.remove("active");
+    vocabSection.classList.add("active");
+    grammarSection.classList.remove("active");
+    renderVocabCard();
+  });
+
+  // Action Button Listeners
+  document.getElementById("gradeAllBtn").addEventListener("click", gradeExam);
+  document.getElementById("resetAllBtn").addEventListener("click", resetExam);
+
+  // Initialize
+  renderGrammarWorksheet();
+  renderVocabCard();
+  updateProgress();
+  startTimer();
+})();
+</script>
+</body>
+</html>
